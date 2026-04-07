@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMINA ── Beauty Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Josefin+Sans:wght@100;200;300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#F7F3ED;--white:#FAFAF8;--charcoal:#1C1917;--gold:#B8895A;
+  --sand:#D4B896;--muted:#8C8278;--border:#E8E0D6;--teal:#2C5F5D;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Josefin Sans',sans-serif;background:var(--cream);color:var(--charcoal);font-weight:300;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9997;opacity:0.5}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 48px;height:62px;display:flex;align-items:center;justify-content:space-between;background:rgba(247,243,237,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-left,.nav-right{display:flex;gap:28px;align-items:center}
+.nav-link{font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;color:var(--charcoal);cursor:pointer;transition:color 0.25s;font-weight:400;background:none;border:none;font-family:'Josefin Sans',sans-serif}
+.nav-link:hover,.nav-link.active{color:var(--gold)}
+.nav-logo{font-family:'Josefin Sans',sans-serif;font-size:13px;font-weight:200;letter-spacing:0.35em;text-transform:uppercase;cursor:pointer;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.nav-logo span{font-weight:100;color:var(--muted)}
+.nav-points{font-size:9.5px;letter-spacing:0.1em;color:var(--gold);font-weight:400}
+
+/* PAGES */
+.page{display:none;padding-top:62px;min-height:100vh;animation:fade-in 0.45s ease}
+.page.active{display:block}
+@keyframes fade-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════ HERO ═══════════════════ */
+.hero{height:calc(100vh - 62px);display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-left{background:linear-gradient(145deg,#173a38 0%,#2c5f5d 35%,#448070 65%,#5a9a80 100%);position:relative;overflow:hidden}
+.hero-left::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 30% 60%,rgba(90,200,160,0.15) 0%,transparent 60%)}
+.hero-right{background:linear-gradient(155deg,#c4a882 0%,#b89070 40%,#96724A 100%);position:relative}
+.hero-right::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.08) 0%,rgba(0,0,0,0.18) 100%)}
+
+/* HERO TITLE — animated glitch/reveal */
+.hero-title{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10;width:calc(100% - 80px);display:flex;align-items:center;justify-content:center;pointer-events:none;gap:0}
+.hero-word{font-family:'Josefin Sans',sans-serif;font-weight:200;font-size:clamp(52px,9vw,130px);color:white;letter-spacing:0.04em;text-transform:uppercase;line-height:1;text-shadow:0 2px 60px rgba(0,0,0,0.25);display:inline-flex;overflow:hidden}
+.hero-word .char{display:inline-block;opacity:0;transform:translateY(100%);animation:char-rise 0.7s cubic-bezier(0.22,1,0.36,1) forwards}
+.hero-dash{color:rgba(255,255,255,0.45);font-size:clamp(16px,2.2vw,32px);margin:0 20px;font-weight:100;opacity:0;animation:dash-fade 1s ease 1.2s forwards;letter-spacing:0.1em;flex-shrink:0}
+@keyframes char-rise{to{opacity:1;transform:translateY(0)}}
+@keyframes dash-fade{to{opacity:1}}
+
+.hero-subtitle{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);z-index:10;text-align:center;opacity:0;animation:sub-up 1s ease 1.8s forwards}
+@keyframes sub-up{to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.hero-subtitle p{color:rgba(255,255,255,0.6);font-size:9px;letter-spacing:0.3em;text-transform:uppercase;margin-bottom:16px}
+.hero-scroll-btn{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.7);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;background:none;border:none;font-family:'Josefin Sans',sans-serif;justify-content:center;transition:gap 0.3s}
+.hero-scroll-btn:hover{gap:20px}
+.hero-scroll-btn::before{content:'';width:36px;height:1px;background:rgba(255,255,255,0.5);transition:width 0.3s}
+.hero-scroll-btn:hover::before{width:50px}
+
+/* Sparkles */
+.hero-sparkles{position:absolute;inset:0;pointer-events:none}
+.sparkle{position:absolute;width:3px;height:3px;background:white;border-radius:50%;animation:sparkle-anim 3s infinite}
+.sparkle::before{content:'';position:absolute;inset:-3px;border-radius:50%;box-shadow:0 0 6px 2px rgba(255,255,255,0.5)}
+@keyframes sparkle-anim{0%,100%{opacity:0;transform:scale(0.2)}50%{opacity:1;transform:scale(1)}}
+
+/* Floating particles on right */
+.hero-particles{position:absolute;inset:0;pointer-events:none}
+.hparticle{position:absolute;width:1px;background:linear-gradient(to bottom,transparent,rgba(255,255,255,0.4),transparent);animation:particle-float linear infinite}
+@keyframes particle-float{0%{transform:translateY(110%);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-110%);opacity:0}}
+
+/* ═══════════════════ ANIMATED SECTION TITLES ═══════════════════ */
+.animated-title{position:relative;display:inline-block}
+.animated-title .word-wrap{overflow:hidden;display:inline-block}
+.animated-title .word{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 0.8s cubic-bezier(0.22,1,0.36,1),opacity 0.6s ease}
+.animated-title.in-view .word{transform:translateY(0);opacity:1}
+/* Stagger via nth-child */
+.animated-title .word:nth-child(1){transition-delay:0s}
+.animated-title .word:nth-child(2){transition-delay:0.12s}
+.animated-title .word:nth-child(3){transition-delay:0.24s}
+.animated-title .word:nth-child(4){transition-delay:0.36s}
+
+/* Underscore draw line */
+.title-line{display:block;height:1px;background:var(--gold);width:0;transition:width 1.2s cubic-bezier(0.22,1,0.36,1) 0.5s;margin-top:8px}
+.in-view .title-line{width:100%}
+
+/* Gold highlight shimmer on hover */
+.shimmer-text{background:linear-gradient(90deg,var(--charcoal) 0%,var(--charcoal) 40%,var(--gold) 50%,var(--charcoal) 60%,var(--charcoal) 100%);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;transition:background-position 0.8s ease;cursor:default}
+.shimmer-text:hover{background-position:-100% 0}
+
+/* ═══════════════════ STATS ═══════════════════ */
+.stat-strip{background:var(--white);padding:40px 80px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.stat-item{text-align:center;cursor:default}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;line-height:1;transition:color 0.3s}
+.stat-item:hover .stat-num{color:var(--gold)}
+.stat-lbl{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.stat-divider{width:1px;height:52px;background:var(--border)}
+
+/* ═══════════════════ SECTIONS ═══════════════════ */
+.section{padding:100px 80px}
+.section-sm{padding:64px 80px}
+.section-label{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:22px;opacity:0;transform:translateY(12px);transition:all 0.6s ease}
+.section-label.vis{opacity:1;transform:translateY(0)}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,72px);font-weight:300;line-height:1.08;margin-bottom:28px}
+.section-title em{font-style:italic;color:var(--gold)}
+.section-body{font-size:13.5px;line-height:1.9;color:var(--muted);max-width:500px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-visual{height:580px;background:linear-gradient(150deg,#c4a882 0%,#9a7248 100%);position:relative;overflow:hidden}
+.about-visual::after{content:'';position:absolute;inset:28px;border:1px solid rgba(255,255,255,0.25);transition:inset 0.5s ease}
+.about-visual:hover::after{inset:18px}
+.about-visual-quote{position:absolute;bottom:48px;left:48px;right:48px}
+.about-visual-quote p{color:rgba(255,255,255,0.9);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.55}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.product-card{background:var(--white);padding:40px;cursor:pointer;transition:background 0.3s,transform 0.3s;position:relative;overflow:hidden}
+.product-card::before{content:'';position:absolute;inset:0;background:var(--gold);opacity:0;transition:opacity 0.4s}
+.product-card:hover{background:var(--cream);transform:translateY(-2px)}
+.product-visual{height:190px;display:flex;align-items:center;justify-content:center;margin-bottom:28px}
+.product-bottle{position:relative;width:72px;height:110px;border-radius:36px 36px 32px 32px;transition:transform 0.4s cubic-bezier(0.22,1,0.36,1)}
+.product-card:hover .product-bottle{transform:translateY(-8px) scale(1.04)}
+.product-bottle-cap{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:28px;height:18px;border-radius:4px 4px 0 0}
+.product-bottle-shine{position:absolute;top:18px;left:10px;width:14px;height:30px;background:rgba(255,255,255,0.35);border-radius:8px;transform:rotate(-10deg)}
+.product-bottle-text{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:6px;letter-spacing:2px;color:rgba(255,255,255,0.65);text-transform:uppercase}
+.product-label{font-size:8.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;margin-bottom:8px;line-height:1.2}
+.product-desc{font-size:12px;color:var(--muted);line-height:1.75;margin-bottom:20px}
+.product-price{font-size:13px;letter-spacing:0.04em;font-weight:400}
+.product-price span{color:var(--muted);font-size:10px}
+.badge{display:inline-block;background:var(--gold);color:white;font-size:8px;padding:3px 9px;letter-spacing:0.12em;text-transform:uppercase}
+
+/* SERVICES */
+.services-list{display:flex;flex-direction:column}
+.service-item{display:grid;grid-template-columns:1fr 110px 140px;gap:32px;align-items:center;padding:32px 0;border-bottom:1px solid var(--border);cursor:default;position:relative;transition:padding-left 0.35s ease}
+.service-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transition:transform 0.35s ease;transform-origin:bottom}
+.service-item:hover{padding-left:18px}
+.service-item:hover::before{transform:scaleY(1)}
+.service-num{font-size:9px;color:var(--muted);letter-spacing:0.1em;margin-bottom:7px}
+.service-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;line-height:1}
+.service-desc{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}
+.service-time{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-align:right}
+.service-price{font-size:14px;font-weight:400;letter-spacing:0.04em;text-align:right;white-space:nowrap}
+
+/* REWARDS CAROUSEL */
+.rewards-section{background:var(--charcoal);color:white;overflow:hidden}
+.rewards-header{padding:80px 80px 48px}
+.carousel-wrapper{overflow:hidden;padding-bottom:80px}
+.carousel-track{display:flex;gap:1px;animation:carousel 38s linear infinite;width:max-content}
+.carousel-track:hover{animation-play-state:paused}
+@keyframes carousel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reward-card{width:310px;flex-shrink:0;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);padding:48px 40px;cursor:pointer;transition:background 0.3s,transform 0.3s}
+.reward-card:hover{background:rgba(255,255,255,0.09);transform:translateY(-4px)}
+.reward-pts{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:var(--gold);line-height:1;margin-bottom:6px}
+.reward-pts-lbl{font-size:8.5px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:28px}
+.reward-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;color:white;line-height:1.35}
+.reward-tag{display:inline-block;margin-top:18px;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(184,137,90,0.5);padding:4px 10px}
+
+/* ═══════════════════ BOOKING SYSTEM ═══════════════════ */
+.booking-layout{display:grid;grid-template-columns:1fr 360px;min-height:calc(100vh - 62px);gap:0}
+.booking-main{padding:56px 64px;border-right:1px solid var(--border)}
+.booking-sidebar{padding:48px 36px;background:var(--white);position:sticky;top:62px;height:calc(100vh - 62px);overflow-y:auto}
+.booking-step{margin-bottom:48px}
+.step-header{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.step-num{width:34px;height:34px;border-radius:50%;background:var(--charcoal);color:white;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:0.1em;flex-shrink:0;transition:background 0.3s}
+.step-num.active{background:var(--gold)}
+.step-num.done{background:var(--teal)}
+.step-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300}
+.step-divider{height:1px;background:var(--border);margin:36px 0}
+
+/* Specialists */
+.specialists-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.specialist-card{padding:24px;border:1px solid var(--border);cursor:pointer;transition:all 0.25s;position:relative;background:var(--white)}
+.specialist-card:hover{border-color:var(--gold);background:var(--cream)}
+.specialist-card.selected{border-color:var(--gold);background:rgba(184,137,90,0.06)}
+.specialist-card.selected::after{content:'✓';position:absolute;top:12px;right:14px;color:var(--gold);font-size:13px}
+.spec-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px;color:white;margin-bottom:12px}
+.spec-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;margin-bottom:4px}
+.spec-role{font-size:10px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px}
+.spec-services{font-size:11px;color:var(--muted);line-height:1.6}
+
+/* Service chips */
+.service-chips{display:flex;flex-wrap:wrap;gap:10px}
+.service-chip{padding:11px 20px;border:1px solid var(--border);font-size:11px;letter-spacing:0.08em;cursor:pointer;transition:all 0.25s;white-space:nowrap;background:var(--white)}
+.service-chip:hover{border-color:var(--gold);color:var(--gold)}
+.service-chip.selected{background:var(--charcoal);color:white;border-color:var(--charcoal)}
+
+/* Calendar */
+.cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cal-nav-btn{background:none;border:1px solid var(--border);width:36px;height:36px;cursor:pointer;font-size:14px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif}
+.cal-nav-btn:hover{background:var(--charcoal);color:white;border-color:var(--charcoal)}
+.cal-month{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-day-header{text-align:center;font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);padding:8px 0}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:12.5px;cursor:pointer;transition:all 0.2s;position:relative;border:1px solid transparent;border-radius:2px}
+.cal-day:hover:not(.disabled):not(.empty){border-color:var(--gold);color:var(--gold)}
+.cal-day.selected{background:var(--charcoal);color:white;border-color:var(--charcoal)}
+.cal-day.today{font-weight:600;color:var(--gold)}
+.cal-day.today::before{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.cal-day.disabled{color:var(--border);cursor:not-allowed;pointer-events:none}
+.cal-day.empty{cursor:default;pointer-events:none}
+.cal-day.has-bookings::after{content:'';position:absolute;top:3px;right:3px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.cal-day.fully-booked{background:rgba(139,48,48,0.06);color:#b84040}
+.cal-day.fully-booked::after{content:'';position:absolute;top:3px;right:3px;width:4px;height:4px;border-radius:50%;background:#b84040}
+.cal-legend{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted)}
+.legend-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* Time slots */
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.time-slot{padding:12px 8px;border:1px solid var(--border);text-align:center;font-size:11.5px;cursor:pointer;transition:all 0.22s;background:var(--white);letter-spacing:0.04em}
+.time-slot:hover:not(.booked){border-color:var(--gold);color:var(--gold)}
+.time-slot.selected{background:var(--charcoal);color:white;border-color:var(--charcoal)}
+.time-slot.booked{background:rgba(139,48,48,0.05);color:#d49090;cursor:not-allowed;border-color:rgba(184,148,148,0.3);text-decoration:line-through}
+
+/* Booking summary sidebar */
+.booking-summary{position:sticky;top:20px}
+.summary-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;margin-bottom:6px}
+.summary-sub{font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.summary-row{display:flex;justify-content:space-between;align-items:start;padding:14px 0;border-bottom:1px solid var(--border)}
+.summary-row:last-of-type{border-bottom:none}
+.summary-lbl{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.summary-val{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;line-height:1.3}
+.summary-empty{font-size:11.5px;color:var(--muted);font-style:italic;padding:24px 0;text-align:center;border:1px dashed var(--border);line-height:1.7}
+.client-form{margin-top:24px;display:flex;flex-direction:column;gap:16px}
+
+/* BUTTONS */
+.btn{display:inline-block;font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:0.2em;text-transform:uppercase;font-weight:400;padding:16px 40px;cursor:pointer;transition:all 0.3s;border:none;text-align:center}
+.btn-outline{background:transparent;border:1px solid var(--charcoal);color:var(--charcoal)}
+.btn-outline:hover{background:var(--charcoal);color:white}
+.btn-gold{background:var(--gold);color:white}
+.btn-gold:hover{background:#a07040}
+.btn-white{background:white;color:var(--charcoal)}
+.btn-white:hover{background:var(--cream)}
+.btn-ghost{background:transparent;color:white;border:1px solid rgba(255,255,255,0.3)}
+.btn-ghost:hover{background:rgba(255,255,255,0.08)}
+.btn-dark{background:var(--charcoal);color:white}
+.btn-dark:hover{background:#2d2a27}
+.btn-full{width:100%;display:block;text-align:center}
+.btn:disabled,.btn[disabled]{opacity:0.4;cursor:not-allowed}
+.underline-link{font-size:9.5px;letter-spacing:0.15em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:inherit;background:none;border:none;font-family:'Josefin Sans',sans-serif;font-weight:400}
+
+/* CTA STRIP */
+.cta-strip{background:var(--gold);padding:64px 80px;display:flex;justify-content:space-between;align-items:center}
+.cta-strip h2{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;color:white}
+.cta-strip p{font-size:13px;color:rgba(255,255,255,0.8);margin-top:6px}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(28,25,23,0.72);z-index:2000;backdrop-filter:blur(6px);align-items:center;justify-content:center}
+.modal-overlay.active{display:flex}
+.modal{background:var(--white);width:480px;max-width:90vw;padding:60px;position:relative;animation:modal-in 0.35s ease}
+@keyframes modal-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:22px;right:22px;background:none;border:none;cursor:pointer;font-size:16px;color:var(--muted);font-family:'Josefin Sans',sans-serif;padding:4px;transition:color 0.2s}
+.modal-close:hover{color:var(--charcoal)}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;margin-bottom:6px}
+.modal-sub{font-size:11px;color:var(--muted);letter-spacing:0.08em;margin-bottom:36px}
+.modal-tabs{display:flex;gap:28px;margin-bottom:36px;border-bottom:1px solid var(--border)}
+.modal-tab{font-size:9.5px;letter-spacing:0.15em;text-transform:uppercase;padding-bottom:14px;cursor:pointer;border:none;border-bottom:1px solid transparent;margin-bottom:-1px;transition:all 0.2s;background:none;font-family:'Josefin Sans',sans-serif;color:var(--muted)}
+.modal-tab.active{color:var(--charcoal);border-bottom-color:var(--charcoal)}
+.form-group{margin-bottom:22px}
+.form-label{display:block;font-size:8.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.form-input{width:100%;padding:13px 0;background:transparent;border:none;border-bottom:1px solid var(--border);font-family:'Josefin Sans',sans-serif;font-size:14px;font-weight:300;color:var(--charcoal);outline:none;transition:border-color 0.2s}
+.form-input:focus{border-color:var(--charcoal)}
+.form-input::placeholder{color:var(--muted)}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.err-msg{font-size:11px;color:#b84040;margin-bottom:16px;letter-spacing:0.04em;display:none}
+
+/* PROFILE */
+.profile-layout{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 62px)}
+.profile-sidebar{background:var(--charcoal);color:white;padding:64px 44px}
+.profile-avatar{width:76px;height:76px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:30px;color:white;margin-bottom:22px}
+.profile-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin-bottom:4px}
+.profile-email-txt{font-size:11px;color:rgba(255,255,255,0.45);margin-bottom:44px;word-break:break-all}
+.pts-box{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:28px;margin-bottom:28px}
+.pts-big{font-family:'Cormorant Garamond',serif;font-size:60px;font-weight:300;color:var(--gold);line-height:1}
+.pts-lbl{font-size:8.5px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:6px}
+.profile-content{padding:64px 80px}
+.p-sec-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;margin-bottom:6px}
+.p-sec-sub{font-size:11px;color:var(--muted);letter-spacing:0.08em;margin-bottom:36px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:44px}
+.info-item{border-bottom:1px solid var(--border);padding-bottom:14px}
+.info-lbl{font-size:8.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.info-val{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400}
+
+/* Bookings list */
+.booking-item{border:1px solid var(--border);padding:22px 24px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+.booking-item-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;margin-bottom:4px}
+.booking-item-detail{font-size:11px;color:var(--muted);line-height:1.7}
+.booking-status{font-size:8.5px;letter-spacing:0.14em;text-transform:uppercase;padding:5px 12px;background:rgba(44,95,93,0.1);color:var(--teal);border:1px solid rgba(44,95,93,0.25)}
+
+/* ADMIN */
+.admin-layout{min-height:calc(100vh - 62px);background:var(--charcoal);color:white;padding:64px 80px}
+.admin-title{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;margin-bottom:6px}
+.admin-sub{font-size:10.5px;color:rgba(255,255,255,0.35);letter-spacing:0.12em;margin-bottom:56px}
+.admin-tabs{display:flex;gap:0;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:40px}
+.admin-tab-btn{font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:0.15em;text-transform:uppercase;padding:14px 28px;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,0.35);border-bottom:1px solid transparent;margin-bottom:-1px;transition:all 0.2s}
+.admin-tab-btn.active{color:var(--gold);border-bottom-color:var(--gold)}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.1);margin-bottom:48px}
+.admin-stat{background:rgba(255,255,255,0.03);padding:28px}
+.admin-stat-num{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;color:var(--gold);line-height:1}
+.admin-stat-lbl{font-size:8.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:7px}
+.admin-table{width:100%;border-collapse:collapse;margin-bottom:48px}
+.admin-table th{font-size:8.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid rgba(255,255,255,0.1);font-weight:400}
+.admin-table td{padding:16px 16px 16px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;font-weight:300;vertical-align:middle;color:rgba(255,255,255,0.8)}
+.pts-cell{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold)!important;font-weight:300!important}
+.pts-form{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);padding:48px;max-width:600px}
+.pts-form-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;margin-bottom:28px}
+.pts-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px}
+.admin-input{width:100%;padding:12px 0;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.18);font-family:'Josefin Sans',sans-serif;font-size:14px;font-weight:300;color:white;outline:none;transition:border-color 0.2s}
+.admin-input:focus{border-color:rgba(255,255,255,0.5)}
+.admin-input::placeholder{color:rgba(255,255,255,0.25)}
+.admin-lbl{display:block;font-size:8.5px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:8px}
+
+/* REWARDS PAGE */
+.rewards-page-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.rp-card{background:var(--white);padding:44px 36px;position:relative;transition:background 0.3s}
+.rp-card:hover{background:var(--cream)}
+.rp-pts{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:var(--gold);line-height:1;margin-bottom:6px}
+.rp-pts-lbl{font-size:8.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.rp-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;line-height:1.3;margin-bottom:14px}
+.rp-tag{display:inline-block;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);padding:4px 10px}
+.rp-avail{position:absolute;top:20px;right:20px;background:var(--gold);color:white;font-size:8px;padding:4px 10px;letter-spacing:0.1em;text-transform:uppercase}
+.locked{opacity:0.45}
+
+/* ALERTS / TOAST */
+.alert{background:rgba(184,137,90,0.08);border:1px solid rgba(184,137,90,0.4);padding:18px 22px;font-size:12.5px;line-height:1.7;margin-bottom:20px}
+.alert-success{background:rgba(44,95,93,0.08);border-color:rgba(44,95,93,0.4);color:var(--teal)}
+.toast{position:fixed;bottom:36px;right:36px;background:var(--charcoal);color:white;padding:18px 28px;font-size:12px;letter-spacing:0.05em;z-index:9999;transform:translateY(80px);opacity:0;transition:all 0.4s ease;font-family:'Josefin Sans',sans-serif;max-width:340px;line-height:1.5}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:var(--teal)}
+.toast.error{background:#8B3030}
+
+/* FOOTER */
+footer{background:var(--charcoal);color:white;padding:80px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:80px;margin-bottom:56px}
+.footer-brand{font-family:'Josefin Sans',sans-serif;font-weight:100;font-size:22px;letter-spacing:0.35em;text-transform:uppercase;margin-bottom:20px}
+.footer-brand span{color:rgba(255,255,255,0.35)}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.85;font-weight:300}
+.footer-col-title{font-size:8.5px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:20px}
+.footer-link{display:block;font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:11px;cursor:pointer;transition:color 0.2s;font-weight:300;text-decoration:none;background:none;border:none;font-family:'Josefin Sans',sans-serif;text-align:left}
+.footer-link:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:28px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:10.5px;color:rgba(255,255,255,0.25);letter-spacing:0.04em}
+
+/* Booking confirmation */
+.confirm-box{background:var(--charcoal);color:white;padding:52px;text-align:center;max-width:520px;margin:0 auto}
+.confirm-icon{font-size:40px;margin-bottom:20px}
+.confirm-title{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;margin-bottom:12px}
+.confirm-sub{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.8;margin-bottom:32px}
+.confirm-detail-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.09);font-size:13px}
+.confirm-detail-lbl{color:rgba(255,255,255,0.4);letter-spacing:0.08em}
+.confirm-detail-val{font-family:'Cormorant Garamond',serif;font-size:17px}
+
+@media(max-width:1100px){.booking-layout{grid-template-columns:1fr}.booking-sidebar{position:static;height:auto;border-top:1px solid var(--border)}}
+@media(max-width:900px){
+  nav{padding:0 20px}.nav-left{display:none}
+  .hero-word{font-size:clamp(32px,10vw,72px)}.hero-dash{margin:0 10px}
+  .section,.section-sm{padding:60px 24px}
+  .stat-strip{padding:28px 24px;gap:16px;flex-wrap:wrap}
+  .about-grid,.profile-layout,.info-grid,.form-2col,.pts-form-grid,.admin-stats,.footer-grid{grid-template-columns:1fr}
+  .products-grid,.rewards-page-grid,.specialists-grid{grid-template-columns:1fr}
+  .admin-layout,.booking-main{padding:40px 24px}
+  .time-grid{grid-template-columns:repeat(3,1fr)}
+  footer{padding:56px 24px}
+  .cta-strip{flex-direction:column;gap:24px;text-align:center}
+  .service-item{grid-template-columns:1fr;gap:8px}
+  .service-time,.service-price{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <button class="nav-link active" onclick="showPage('home')">Početna</button>
+    <button class="nav-link" onclick="showPage('shop')">Prodavnica</button>
+    <button class="nav-link" onclick="showPage('services')">Usluge</button>
+    <button class="nav-link" onclick="showPage('booking')">Zakazivanje</button>
+    <button class="nav-link" onclick="showPage('rewards')">Nagrade</button>
+  </div>
+  <div class="nav-logo" onclick="showPage('home')">LUMINA <span>──</span> Beauty Studio</div>
+  <div class="nav-right" id="nav-right"></div>
+</nav>
+
+<!-- ======= HOME ======= -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-sparkles" id="sparkles-container"></div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-particles" id="hero-particles"></div>
+    </div>
+    <div class="hero-title" id="hero-title"></div>
+    <div class="hero-subtitle">
+      <p>Beauty Studio · Beograd, Srbija</p>
+      <button class="hero-scroll-btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Istraži salon</button>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stat-strip">
+    <div style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)">Pon–Pet 08:00–16:00 &nbsp;·&nbsp; Sub 09:00–14:00 &nbsp;·&nbsp; Ned Zatvoreno</div>
+    <div style="display:flex;gap:48px;align-items:center">
+      <div class="stat-item"><div class="stat-num">1.200+</div><div class="stat-lbl">Zadovoljnih klijenata</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-num">24</div><div class="stat-lbl">Tretmana</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-num">8</div><div class="stat-lbl">Stručnjaka</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-num">15</div><div class="stat-lbl">God. iskustva</div></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="section" id="about">
+    <div class="about-grid">
+      <div>
+        <div class="section-label" id="lbl-about">O Nama</div>
+        <h2 class="section-title">
+          <div class="animated-title" id="at-about">
+            <div class="word-wrap"><span class="word">Nauka</span></div>&nbsp;
+            <div class="word-wrap"><span class="word">susreće</span></div><br>
+            <div class="word-wrap"><em class="word" style="color:var(--gold);font-style:italic">lepotu</em></div>
+          </div>
+          <div class="title-line"></div>
+        </h2>
+        <p class="section-body">Lumina Beauty Studio je premium salon koji spaja naučno utemeljene tretmane sa luksuznim iskustvom. Naš tim sertifikovanih stručnjaka posvećen je zdravlju vaše kože, koristeći isključivo provjerene kozmetičke formule visokog standarda.<br><br>Vjerujemo da prava lepota dolazi iz zdrave kože — i sve što radimo vodi do tog cilja.</p>
+        <br><br>
+        <button class="btn btn-outline" onclick="showPage('booking')">Zakaži Tretman</button>
+      </div>
+      <div class="about-visual">
+        <div class="about-visual-quote">
+          <p>"Lepota nije samo izgled — to je osjećaj koji nosiš svaki dan."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES PREVIEW -->
+  <div style="background:var(--white);padding:80px 80px 0">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px">
+      <div>
+        <div class="section-label vis">Naše Usluge</div>
+        <h2 class="section-title">
+          <div class="animated-title" id="at-svc">
+            <div class="word-wrap"><span class="word">Tretmani</span></div>&nbsp;
+            <div class="word-wrap"><span class="word">za</span></div>&nbsp;
+            <div class="word-wrap"><em class="word" style="color:var(--gold);font-style:italic">savršenu</em></div>&nbsp;
+            <div class="word-wrap"><span class="word">kožu</span></div>
+          </div>
+        </h2>
+      </div>
+      <button class="underline-link" onclick="showPage('services')">Sve usluge →</button>
+    </div>
+    <div class="services-list" id="home-services"></div>
+    <div style="padding:40px 0"><button class="btn btn-outline" onclick="showPage('booking')">Zakaži Online →</button></div>
+  </div>
+
+  <!-- PRODUCTS PREVIEW -->
+  <div class="section">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px">
+      <div>
+        <div class="section-label vis">Prodavnica</div>
+        <h2 class="section-title">
+          <div class="animated-title" id="at-prod">
+            <div class="word-wrap"><span class="word">Kozmetičke</span></div>&nbsp;
+            <div class="word-wrap"><em class="word" style="color:var(--gold);font-style:italic">formule</em></div>
+          </div>
+        </h2>
+      </div>
+      <button class="underline-link" onclick="showPage('shop')">Sve proizvode →</button>
+    </div>
+    <div class="products-grid" id="home-products"></div>
+  </div>
+
+  <!-- REWARDS BANNER -->
+  <div class="rewards-section">
+    <div class="rewards-header">
+      <div class="section-label" style="color:rgba(255,255,255,0.4);opacity:1">Lumina Rewards</div>
+      <h2 class="section-title" style="color:white;margin-bottom:20px">Sakupljaj bodove,<br><em style="color:var(--gold)">osvoji privilegije</em></h2>
+      <p style="font-size:13.5px;color:rgba(255,255,255,0.5);max-width:480px;line-height:1.85;margin-bottom:36px">Svaki posjet salonu donosi bodove. Skupljaj ih i zamijeni za ekskluzivne tretmane, popuste na proizvode i posebne privilegije.</p>
+      <button class="btn btn-ghost" onclick="showPage('rewards')">Pogledaj Sve Ponude</button>
+    </div>
+    <div class="carousel-wrapper"><div class="carousel-track" id="carousel"></div></div>
+  </div>
+
+  <!-- BOOKING TEASER -->
+  <div style="background:var(--white);padding:100px 80px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center">
+    <div>
+      <div class="section-label vis">Online Zakazivanje</div>
+      <h2 class="section-title">
+        <div class="animated-title" id="at-book">
+          <div class="word-wrap"><span class="word">Zakaži</span></div>&nbsp;
+          <div class="word-wrap"><span class="word">termin</span></div>&nbsp;
+          <div class="word-wrap"><em class="word" style="color:var(--gold);font-style:italic">odmah</em></div>
+        </div>
+      </h2>
+      <p class="section-body">Izaberi svog specijalista, željeni tretman i slobodan termin direktno online. Radno vrijeme salona: ponedeljak–petak 08:00–16:00, subota 09:00–14:00.</p>
+      <br><br>
+      <button class="btn btn-dark" onclick="showPage('booking')">Otvori Kalendar →</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="background:var(--cream);padding:28px;border:1px solid var(--border)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold);margin-bottom:6px">4</div>
+        <div style="font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">Specijalista</div>
+      </div>
+      <div style="background:var(--cream);padding:28px;border:1px solid var(--border)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold);margin-bottom:6px">24/7</div>
+        <div style="font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">Online rezervacija</div>
+      </div>
+      <div style="background:var(--charcoal);padding:28px;grid-column:span 2">
+        <div style="color:rgba(255,255,255,0.4);font-size:9px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:8px">Radni Sati</div>
+        <div style="color:white;font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.8">Pon – Pet &nbsp;08:00 – 16:00<br>Subota &nbsp;&nbsp;&nbsp;&nbsp;09:00 – 14:00<br><span style="color:rgba(255,255,255,0.35)">Nedjelja &nbsp;&nbsp; Zatvoreno</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-strip">
+    <div><h2>Postani Lumina član</h2><p>Registruj se i počni da sakupljaš bodove od prvog posjeta</p></div>
+    <button class="btn btn-white" onclick="openModal('register')">Registruj Se Besplatno</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">LUMINA <span>──</span> Beauty Studio</div>
+        <p class="footer-desc">Premium beauty salon u Beogradu. Spajamo nauku i estetiku za savršene rezultate. Vaša koža zaslužuje samo najbolje.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigacija</div>
+        <button class="footer-link" onclick="showPage('home')">Početna</button>
+        <button class="footer-link" onclick="showPage('shop')">Prodavnica</button>
+        <button class="footer-link" onclick="showPage('services')">Usluge</button>
+        <button class="footer-link" onclick="showPage('booking')">Zakazivanje</button>
+        <button class="footer-link" onclick="showPage('rewards')">Nagrade</button>
+      </div>
+      <div>
+        <div class="footer-col-title">Kontakt</div>
+        <p class="footer-desc">Bulevar Kralja Aleksandra 42<br>Beograd, Srbija<br><br>+381 11 123 4567<br>hello@luminastudio.rs</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Lumina Beauty Studio. Sva prava zadržana.</span>
+      <span class="footer-copy">Dizajn s ljubavlju ✦</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ======= SHOP ======= -->
+<div id="page-shop" class="page">
+  <div style="padding:80px 80px 36px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="section-label vis">Prodavnica</div><h1 class="section-title shimmer-text" style="margin-bottom:0">Naši Proizvodi</h1></div>
+    <span style="font-size:11px;color:var(--muted);letter-spacing:0.08em" id="shop-count"></span>
+  </div>
+  <div style="padding:56px 80px 80px"><div class="products-grid" id="shop-products"></div></div>
+  <footer><div class="footer-bottom"><span class="footer-copy">© 2025 Lumina Beauty Studio</span><button class="footer-link" onclick="showPage('home')" style="color:rgba(255,255,255,0.25);font-size:10px">← Nazad na Početnu</button></div></footer>
+</div>
+
+<!-- ======= SERVICES ======= -->
+<div id="page-services" class="page">
+  <div style="padding:80px 80px 36px;border-bottom:1px solid var(--border)">
+    <div class="section-label vis">Tretmani</div>
+    <h1 class="section-title shimmer-text" style="margin-bottom:0">Naše Usluge</h1>
+  </div>
+  <div style="padding:36px 80px 80px"><div class="services-list" id="services-full"></div></div>
+  <div style="padding:0 80px 80px">
+    <button class="btn btn-dark" onclick="showPage('booking')">Zakaži Tretman Online →</button>
+  </div>
+  <footer><div class="footer-bottom"><span class="footer-copy">© 2025 Lumina Beauty Studio</span></div></footer>
+</div>
+
+<!-- ======= BOOKING ======= -->
+<div id="page-booking" class="page">
+  <div style="padding:48px 64px 28px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-end">
+    <div>
+      <div class="section-label vis">Online Zakazivanje</div>
+      <h1 class="section-title shimmer-text" style="margin-bottom:0">Zakaži Termin</h1>
+    </div>
+    <div style="font-size:11px;color:var(--muted);text-align:right;line-height:1.8">
+      Pon–Pet 08:00–16:00<br>Sub 09:00–14:00 &nbsp;·&nbsp; <span style="color:#b84040">Ned zatvoreno</span>
+    </div>
+  </div>
+  <div class="booking-layout">
+    <div class="booking-main" id="booking-main"></div>
+    <div class="booking-sidebar" id="booking-sidebar"></div>
+  </div>
+</div>
+
+<!-- ======= REWARDS PAGE ======= -->
+<div id="page-rewards" class="page">
+  <div style="padding:80px 80px 36px;border-bottom:1px solid var(--border)">
+    <div class="section-label vis">Lumina Rewards</div>
+    <h1 class="section-title shimmer-text" style="margin-bottom:0">Vaše Nagrade</h1>
+  </div>
+  <div style="padding:56px 80px 80px">
+    <div id="rewards-user-box" style="margin-bottom:44px"></div>
+    <div class="section-label" style="margin-bottom:20px;opacity:1">Sve Dostupne Ponude</div>
+    <div class="rewards-page-grid" id="rewards-page-grid"></div>
+  </div>
+  <footer><div class="footer-bottom"><span class="footer-copy">© 2025 Lumina Beauty Studio</span></div></footer>
+</div>
+
+<!-- ======= PROFILE ======= -->
+<div id="page-profile" class="page">
+  <div class="profile-layout">
+    <div class="profile-sidebar" id="profile-sidebar"></div>
+    <div class="profile-content" id="profile-content"></div>
+  </div>
+</div>
+
+<!-- ======= ADMIN ======= -->
+<div id="page-admin" class="page">
+  <div class="admin-layout">
+    <div class="admin-title">Admin Panel</div>
+    <div class="admin-sub">Lumina Beauty Studio — Upravljački sistem</div>
+    <div class="admin-tabs">
+      <button class="admin-tab-btn active" onclick="adminTab('users',this)">Korisnici</button>
+      <button class="admin-tab-btn" onclick="adminTab('bookings',this)">Rezervacije</button>
+      <button class="admin-tab-btn" onclick="adminTab('points',this)">Dodaj Bodove</button>
+    </div>
+    <div id="admin-content"></div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modal-title">Dobrodošli</div>
+    <div class="modal-sub" id="modal-sub">Ulogujte se u vaš nalog</div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tab-login" onclick="switchTab('login')">Prijava</button>
+      <button class="modal-tab" id="tab-register" onclick="switchTab('register')">Registracija</button>
+    </div>
+    <div id="login-form">
+      <div class="form-group"><label class="form-label">Email adresa</label><input type="email" class="form-input" id="l-email" placeholder="vas@email.com"></div>
+      <div class="form-group"><label class="form-label">Lozinka</label><input type="password" class="form-input" id="l-pass" placeholder="••••••••"></div>
+      <div class="err-msg" id="l-err"></div>
+      <button class="btn btn-outline btn-full" style="margin-top:8px" onclick="doLogin()">Prijavi Se</button>
+    </div>
+    <div id="register-form" style="display:none">
+      <div class="form-2col">
+        <div class="form-group"><label class="form-label">Ime</label><input type="text" class="form-input" id="r-name" placeholder="Marija"></div>
+        <div class="form-group"><label class="form-label">Prezime</label><input type="text" class="form-input" id="r-surname" placeholder="Petrović"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email adresa</label><input type="email" class="form-input" id="r-email" placeholder="vas@email.com"></div>
+      <div class="form-group"><label class="form-label">Lozinka (min. 6 karaktera)</label><input type="password" class="form-input" id="r-pass" placeholder="••••••••"></div>
+      <div class="err-msg" id="r-err"></div>
+      <button class="btn btn-outline btn-full" style="margin-top:8px" onclick="doRegister()">Kreiraj Nalog</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════
+const ADMIN_EMAIL = 'admin@lumina.rs', ADMIN_PASS = 'admin123';
+
+const SPECIALISTS = [
+  {id:'s1', name:'Ana Nikolić',      role:'Dermatolog & Estetičar',    services:['Hydra Facial','Lifting Tretman','Hemijski Piling','Klasični Tretman Lica'], color:'#B8895A'},
+  {id:'s2', name:'Milena Jovanović', role:'Kozmetičar & Specijalista',  services:['Klasični Tretman Lica','Tretman oko Očiju','Duboka Hidratacija'], color:'#2C5F5D'},
+  {id:'s3', name:'Jovana Marić',     role:'Wellness & Spa Tretmani',    services:['Masaža Lica','Aromaterapija','Detox Tretman','Brazilska Depilacija'], color:'#7A5C44'},
+  {id:'s4', name:'Katarina Pešić',   role:'Solarijum & Depilacija',     services:['Solarijum','Brazilska Depilacija','Laserska Depilacija'], color:'#8C6878'},
+];
+
+const BOOKING_SERVICES = [
+  {id:'bs1', name:'Klasični Tretman Lica',  dur:60,  price:'3.000'},
+  {id:'bs2', name:'Hydra Facial',           dur:90,  price:'5.500'},
+  {id:'bs3', name:'Hemijski Piling',        dur:75,  price:'4.200'},
+  {id:'bs4', name:'Lifting Tretman',        dur:90,  price:'6.800'},
+  {id:'bs5', name:'Tretman oko Očiju',      dur:45,  price:'2.800'},
+  {id:'bs6', name:'Solarijum (10 min)',     dur:10,  price:'1.500'},
+  {id:'bs7', name:'Brazilska Depilacija',   dur:45,  price:'od 800'},
+  {id:'bs8', name:'Masaža Lica',            dur:50,  price:'2.400'},
+  {id:'bs9', name:'Duboka Hidratacija',     dur:60,  price:'3.800'},
+  {id:'bs10',name:'Detox Tretman',          dur:75,  price:'4.500'},
+];
+
+const PRODUCTS = [
+  {id:1,cat:'Serum',         name:'Hydra Lumière Serum',     desc:'Intenzivna hidratacija sa hijaluronskom kiselinom i peptidima.',price:4800,badge:'Bestseller',col1:'#D4C5B0',col2:'#B8A088'},
+  {id:2,cat:'Krema',         name:'Velvet Renewal Cream',    desc:'Bogata noćna krema sa retinolom i vitaminom C.',              price:3200,badge:null,col1:'#C4B5A0',col2:'#A89078'},
+  {id:3,cat:'Toner',         name:'Rose Radiance Toner',     desc:'Nježni toner sa ružinom vodom i niacinamidom.',               price:2100,badge:'Novo',col1:'#D4B8C4',col2:'#B898A8'},
+  {id:4,cat:'Maska',         name:'Deep Moisture Mask',      desc:'Intenzivna maska za dubinsku hidrataciju.',                   price:2800,badge:null,col1:'#B8D4C4',col2:'#88A898'},
+  {id:5,cat:'Nega oko Očiju',name:'Eye Contour Elixir',      desc:'Precizni serum za područje oko očiju.',                      price:3600,badge:null,col1:'#C4D4B8',col2:'#A8B898'},
+  {id:6,cat:'Čišćenje',      name:'Micellar Cleansing Water',desc:'Nježna micelarna voda za dubinsko čišćenje.',                price:1800,badge:null,col1:'#B8C4D4',col2:'#98A8B8'},
+];
+
+const SERVICES_DATA = [
+  {name:'Klasični Tretman Lica',   desc:'Kompletna nega lica — čišćenje, piling, maska i masaža',                             dur:'60 min', price:'3.000 RSD'},
+  {name:'Hydra Facial',            desc:'Profesionalni hidratantni tretman sa vakuumskom ekstrakcijom i infuzijom seruma',    dur:'90 min', price:'5.500 RSD'},
+  {name:'Hemijski Piling',         desc:'Dubinsko obnavljanje kože uz blagi hemijski eksfolijant za sjaj i ujednačen ten',   dur:'75 min', price:'4.200 RSD'},
+  {name:'Lifting Tretman',         desc:'Neinvazivni lifting sa mikrostimulacijom — čvrsta i zategnuta koža',                dur:'90 min', price:'6.800 RSD'},
+  {name:'Tretman oko Očiju',       desc:'Ciljani tretman za tamne krugove i bore oko očiju',                                  dur:'45 min', price:'2.800 RSD'},
+  {name:'Solarijum',               desc:'Moderan solarijum sa UV zaštitom. Prirodan ten tokom cijele godine.',               dur:'10 min', price:'1.500 RSD'},
+  {name:'Brazilska Depilacija',    desc:'Profesionalna depilacija vrućim voskom za dugotrajne i glatke rezultate',           dur:'45 min', price:'od 800 RSD'},
+];
+
+const REWARDS = [
+  {pts:30, title:'Besplatna Konsultacija sa Dermatologom',tag:'Konsultacija'},
+  {pts:50, title:'Besplatni Solarijum (10 min)',           tag:'Solarijum'},
+  {pts:75, title:'20% Popust na Sve Proizvode',           tag:'Popust'},
+  {pts:100,title:'Besplatni Klasični Tretman Lica',       tag:'Tretman'},
+  {pts:120,title:'30% Popust na Lifting Tretman',         tag:'Tretman'},
+  {pts:150,title:'Besplatni Hydra Facial',                tag:'Tretman'},
+  {pts:200,title:'Luksuzni Spa Paket za Dvoje',           tag:'Premium'},
+  {pts:250,title:'Godišnji VIP Paket Tretmana (4×)',      tag:'VIP'},
+];
+
+// ═══════════════════════════════════════════════════════════
+// STORAGE
+// ═══════════════════════════════════════════════════════════
+const getUsers    = ()  => JSON.parse(localStorage.getItem('lumina_users')    || '[]');
+const saveUsers   = u   => localStorage.setItem('lumina_users', JSON.stringify(u));
+const getSession  = ()  => localStorage.getItem('lumina_session');
+const setSession  = id  => id ? localStorage.setItem('lumina_session', id) : localStorage.removeItem('lumina_session');
+const getBookings = ()  => JSON.parse(localStorage.getItem('lumina_bookings') || '[]');
+const saveBookings= b   => localStorage.setItem('lumina_bookings', JSON.stringify(b));
+
+function getCurrentUser() {
+  const id = getSession();
+  if (!id) return null;
+  if (id === 'ADMIN') return {isAdmin:true};
+  return getUsers().find(u => u.id === id) || null;
+}
+
+// ═══════════════════════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════════════════════
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const page = document.getElementById('page-' + name);
+  if (!page) return;
+
+  if (name==='admin'){
+    const u = getCurrentUser();
+    if (!u||!u.isAdmin){showToast('Pristup samo za administratora.','error');return;}
+    renderAdmin();
+  }
+  if (name==='profile'){
+    const u = getCurrentUser();
+    if (!u||u.isAdmin){openModal('login');return;}
+    renderProfile();
+  }
+  if (name==='rewards')  renderRewardsPage();
+  if (name==='shop')     renderShop();
+  if (name==='services') renderServices();
+  if (name==='booking')  renderBooking();
+
+  page.classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+  document.querySelectorAll('.nav-link').forEach(l => {
+    if(l.getAttribute('onclick')&&l.getAttribute('onclick').includes("'"+name+"'"))l.classList.add('active');
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════════════
+function openModal(tab='login'){document.getElementById('auth-modal').classList.add('active');switchTab(tab);}
+function closeModal(){document.getElementById('auth-modal').classList.remove('active');}
+document.getElementById('auth-modal').addEventListener('click',e=>{if(e.target.id==='auth-modal')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+function switchTab(t){
+  document.getElementById('login-form').style.display    = t==='login'?'block':'none';
+  document.getElementById('register-form').style.display = t==='register'?'block':'none';
+  document.getElementById('tab-login').classList.toggle('active',t==='login');
+  document.getElementById('tab-register').classList.toggle('active',t==='register');
+  document.getElementById('modal-title').textContent = t==='login'?'Dobrodošli':'Kreiraj Nalog';
+  document.getElementById('modal-sub').textContent   = t==='login'?'Ulogujte se u vaš nalog':'Pridružite se Lumina porodici';
+  document.getElementById('l-err').style.display='none';
+  document.getElementById('r-err').style.display='none';
+}
+
+function doLogin(){
+  const email=document.getElementById('l-email').value.trim(),pass=document.getElementById('l-pass').value;
+  const err=document.getElementById('l-err'); err.style.display='none';
+  if(!email||!pass){showErr(err,'Unesite email i lozinku.');return;}
+  if(email===ADMIN_EMAIL&&pass===ADMIN_PASS){setSession('ADMIN');closeModal();updateNav();showToast('Dobrodošli, Administrator!','success');showPage('admin');return;}
+  const user=getUsers().find(u=>u.email===email&&u.password===pass);
+  if(!user){showErr(err,'Pogrešan email ili lozinka.');return;}
+  setSession(user.id);closeModal();updateNav();showToast(`Dobrodošli, ${user.name}!`,'success');
+}
+
+function doRegister(){
+  const name=document.getElementById('r-name').value.trim(),surname=document.getElementById('r-surname').value.trim();
+  const email=document.getElementById('r-email').value.trim(),pass=document.getElementById('r-pass').value;
+  const err=document.getElementById('r-err'); err.style.display='none';
+  if(!name||!surname||!email||!pass){showErr(err,'Popunite sva polja.');return;}
+  if(pass.length<6){showErr(err,'Lozinka mora imati najmanje 6 karaktera.');return;}
+  if(email===ADMIN_EMAIL){showErr(err,'Ovaj email nije dostupan.');return;}
+  const users=getUsers();
+  if(users.find(u=>u.email===email)){showErr(err,'Nalog sa ovim emailom već postoji.');return;}
+  const newUser={id:'u'+Date.now(),name,surname,email,password:pass,points:0,createdAt:new Date().toLocaleDateString('sr-RS')};
+  users.push(newUser);saveUsers(users);setSession(newUser.id);closeModal();updateNav();
+  showToast(`Dobrodošli, ${name}! Nalog je uspješno kreiran.`,'success');
+}
+
+function doLogout(){setSession(null);updateNav();showPage('home');showToast('Uspješno ste se odjavili.','success');}
+function showErr(el,msg){el.textContent=msg;el.style.display='block';}
+
+function updateNav(){
+  const user=getCurrentUser();
+  const nr=document.getElementById('nav-right');
+  if(!user){
+    nr.innerHTML=`<button class="nav-link" onclick="openModal('login')">Prijava</button><button class="nav-link" onclick="openModal('register')">Registracija</button>`;
+  }else if(user.isAdmin){
+    nr.innerHTML=`<button class="nav-link" onclick="showPage('admin')">Admin</button><button class="nav-link" onclick="doLogout()">Odjava</button>`;
+  }else{
+    nr.innerHTML=`<span class="nav-points">✦ ${user.points} bod.</span><button class="nav-link" onclick="showPage('profile')">Profil</button><button class="nav-link" onclick="doLogout()">Odjava</button>`;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// PRODUCTS & SERVICES RENDER
+// ═══════════════════════════════════════════════════════════
+function productHTML(p){
+  return `<div class="product-card">
+    ${p.badge?`<div style="position:absolute;top:20px;right:20px"><span class="badge">${p.badge}</span></div>`:''}
+    <div class="product-visual">
+      <div class="product-bottle" style="background:linear-gradient(180deg,${p.col1} 0%,${p.col2} 100%)">
+        <div class="product-bottle-cap" style="background:${p.col2}"></div>
+        <div class="product-bottle-shine"></div>
+        <div class="product-bottle-text">Lumina</div>
+      </div>
+    </div>
+    <div class="product-label">${p.cat}</div>
+    <div class="product-name">${p.name}</div>
+    <div class="product-desc">${p.desc}</div>
+    <div class="product-price">${p.price.toLocaleString('sr-RS')} <span>RSD</span></div>
+  </div>`;
+}
+
+function serviceHTML(s,i){
+  return `<div class="service-item">
+    <div><div class="service-num">0${i+1}</div><div class="service-name">${s.name}</div><div class="service-desc">${s.desc}</div></div>
+    <div class="service-time">${s.dur}</div>
+    <div class="service-price">${s.price}</div>
+  </div>`;
+}
+
+function renderShop(){
+  document.getElementById('shop-products').innerHTML=PRODUCTS.map(productHTML).join('');
+  document.getElementById('shop-count').textContent=`${PRODUCTS.length} proizvoda`;
+}
+function renderServices(){
+  document.getElementById('services-full').innerHTML=SERVICES_DATA.map((s,i)=>serviceHTML(s,i)).join('');
+}
+function renderHome(){
+  document.getElementById('home-services').innerHTML=SERVICES_DATA.slice(0,4).map((s,i)=>serviceHTML(s,i)).join('');
+  document.getElementById('home-products').innerHTML=PRODUCTS.slice(0,3).map(productHTML).join('');
+  document.getElementById('carousel').innerHTML=[...REWARDS,...REWARDS].map(r=>
+    `<div class="reward-card">
+      <div class="reward-pts">${r.pts}</div><div class="reward-pts-lbl">bodova</div>
+      <div class="reward-title">${r.title}</div><span class="reward-tag">${r.tag}</span>
+    </div>`).join('');
+  buildHeroTitle();
+  buildSparkles();
+  buildParticles();
+}
+
+// ═══════════════════════════════════════════════════════════
+// HERO ANIMATIONS
+// ═══════════════════════════════════════════════════════════
+function buildHeroTitle(){
+  const c=document.getElementById('hero-title');
+  const words=['LUMINA','──','BEAUTY'];
+  c.innerHTML='';
+  words.forEach((w,wi)=>{
+    if(w==='──'){
+      const dash=document.createElement('span');
+      dash.className='hero-dash'; dash.textContent=w; c.appendChild(dash); return;
+    }
+    const wrap=document.createElement('span'); wrap.className='hero-word';
+    [...w].forEach((ch,ci)=>{
+      const s=document.createElement('span'); s.className='char'; s.textContent=ch==' '?'\u00A0':ch;
+      s.style.animationDelay=(wi*0.3+ci*0.06)+'s'; wrap.appendChild(s);
+    });
+    c.appendChild(wrap);
+  });
+}
+
+function buildSparkles(){
+  const sc=document.getElementById('sparkles-container'); sc.innerHTML='';
+  for(let i=0;i<10;i++){
+    const s=document.createElement('div'); s.className='sparkle';
+    s.style.cssText=`left:${8+Math.random()*84}%;top:${15+Math.random()*70}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*2.5}s`;
+    sc.appendChild(s);
+  }
+}
+
+function buildParticles(){
+  const pc=document.getElementById('hero-particles'); pc.innerHTML='';
+  for(let i=0;i<6;i++){
+    const p=document.createElement('div'); p.className='hparticle';
+    const h=60+Math.random()*140;
+    p.style.cssText=`left:${10+Math.random()*80}%;height:${h}px;width:1px;animation-duration:${4+Math.random()*4}s;animation-delay:${Math.random()*4}s`;
+    pc.appendChild(p);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// BOOKING SYSTEM
+// ═══════════════════════════════════════════════════════════
+let bk = {specialist:null, service:null, date:null, time:null, calYear:null, calMonth:null};
+
+function resetBooking(){
+  bk={specialist:null,service:null,date:null,time:null,calYear:new Date().getFullYear(),calMonth:new Date().getMonth()};
+}
+
+function renderBooking(){
+  resetBooking();
+  bk.calYear=new Date().getFullYear(); bk.calMonth=new Date().getMonth();
+  renderBookingMain();
+  renderBookingSidebar();
+}
+
+function renderBookingMain(){
+  const el=document.getElementById('booking-main');
+  el.innerHTML=`
+    <!-- STEP 1: Specialist -->
+    <div class="booking-step">
+      <div class="step-header">
+        <div class="step-num ${bk.specialist?'done':'active'}">01</div>
+        <div class="step-title">Odaberite Specijalista</div>
+      </div>
+      <div class="specialists-grid">
+        ${SPECIALISTS.map(s=>`
+          <div class="specialist-card ${bk.specialist&&bk.specialist.id===s.id?'selected':''}" onclick="selectSpecialist('${s.id}')">
+            <div class="spec-avatar" style="background:${s.color}">${s.name.split(' ').map(n=>n[0]).join('')}</div>
+            <div class="spec-name">${s.name}</div>
+            <div class="spec-role">${s.role}</div>
+            <div class="spec-services">${s.services.slice(0,3).join(' · ')}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="step-divider"></div>
+
+    <!-- STEP 2: Service -->
+    <div class="booking-step">
+      <div class="step-header">
+        <div class="step-num ${bk.service?'done':bk.specialist?'active':''}">02</div>
+        <div class="step-title">Odaberite Tretman</div>
+      </div>
+      ${bk.specialist?`<div class="service-chips">${BOOKING_SERVICES.map(s=>`
+        <div class="service-chip ${bk.service&&bk.service.id===s.id?'selected':''}" onclick="selectService('${s.id}')">
+          ${s.name} <span style="color:var(--muted);margin-left:6px;font-size:10px">${s.dur}min</span>
+        </div>`).join('')}</div>`
+      :`<p style="font-size:13px;color:var(--muted);font-style:italic">Prvo odaberite specijalista ↑</p>`}
+    </div>
+
+    <div class="step-divider"></div>
+
+    <!-- STEP 3: Calendar -->
+    <div class="booking-step">
+      <div class="step-header">
+        <div class="step-num ${bk.date?'done':bk.service?'active':''}">03</div>
+        <div class="step-title">Odaberite Datum</div>
+      </div>
+      ${bk.service?renderCalendar():`<p style="font-size:13px;color:var(--muted);font-style:italic">Prvo odaberite tretman ↑</p>`}
+    </div>
+
+    <div class="step-divider"></div>
+
+    <!-- STEP 4: Time -->
+    <div class="booking-step">
+      <div class="step-header">
+        <div class="step-num ${bk.time?'done':bk.date?'active':''}">04</div>
+        <div class="step-title">Odaberite Termin</div>
+      </div>
+      ${bk.date?renderTimeSlots():`<p style="font-size:13px;color:var(--muted);font-style:italic">Prvo odaberite datum ↑</p>`}
+    </div>
+  `;
+}
+
+function renderCalendar(){
+  const now=new Date(); const today={y:now.getFullYear(),m:now.getMonth(),d:now.getDate()};
+  const firstDay=new Date(bk.calYear,bk.calMonth,1).getDay(); // 0=Sun
+  const daysInMonth=new Date(bk.calYear,bk.calMonth+1,0).getDate();
+  const monthNames=['Januar','Februar','Mart','April','Maj','Jun','Jul','Avgust','Septembar','Oktobar','Novembar','Decembar'];
+  const dayNames=['Ned','Pon','Uto','Sri','Čet','Pet','Sub'];
+  const bookings=getBookings();
+
+  // count bookings per day for this specialist
+  const bookedCounts={};
+  bookings.filter(b=>bk.specialist&&b.specialistId===bk.specialist.id).forEach(b=>{
+    bookedCounts[b.date]=(bookedCounts[b.date]||0)+1;
+  });
+
+  // Max slots per day depends on working hours
+  function maxSlots(y,m,d){
+    const dow=new Date(y,m,d).getDay(); // 0=Sun,6=Sat
+    if(dow===0) return 0;
+    if(dow===6) return 5; // 9-14 = 5 x1h slots
+    return 8; // 8-16 = 8 x1h slots
+  }
+
+  let calHTML=`
+    <div class="cal-nav">
+      <button class="cal-nav-btn" onclick="calPrev()">‹</button>
+      <div class="cal-month">${monthNames[bk.calMonth]} ${bk.calYear}</div>
+      <button class="cal-nav-btn" onclick="calNext()">›</button>
+    </div>
+    <div class="cal-grid">
+      ${dayNames.map(d=>`<div class="cal-day-header">${d}</div>`).join('')}`;
+
+  // offset — week starts Monday: convert Sun=0 to 6, Mon=1 to 0, ...
+  const offset=(firstDay+6)%7;
+  for(let i=0;i<offset;i++) calHTML+=`<div class="cal-day empty"></div>`;
+
+  for(let d=1;d<=daysInMonth;d++){
+    const dateStr=`${bk.calYear}-${String(bk.calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dow=new Date(bk.calYear,bk.calMonth,d).getDay();
+    const isPast=(bk.calYear<today.y)||(bk.calYear===today.y&&bk.calMonth<today.m)||(bk.calYear===today.y&&bk.calMonth===today.m&&d<today.d);
+    const isSun=dow===0;
+    const isToday=bk.calYear===today.y&&bk.calMonth===today.m&&d===today.d;
+    const isSelected=bk.date===dateStr;
+    const cnt=bookedCounts[dateStr]||0;
+    const max=maxSlots(bk.calYear,bk.calMonth,d);
+    const isFull=max>0&&cnt>=max;
+    const hasBookings=cnt>0&&!isFull;
+
+    let cls='cal-day';
+    if(isPast||isSun) cls+=' disabled';
+    else if(isFull) cls+=' fully-booked';
+    else if(hasBookings) cls+=' has-bookings';
+    if(isToday) cls+=' today';
+    if(isSelected) cls+=' selected';
+
+    const clickable=!isPast&&!isSun&&!isFull&&max>0;
+    calHTML+=`<div class="${cls}" ${clickable?`onclick="selectDate('${dateStr}')"`:''}>${d}</div>`;
+  }
+  calHTML+=`</div>
+    <div class="cal-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>Djelimično zauzeto</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#b84040"></div>Sve zauzeto</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--muted)"></div>Zatvoreno</div>
+    </div>`;
+  return calHTML;
+}
+
+function renderTimeSlots(){
+  const dow=new Date(bk.date).getDay(); // 0=Sun,6=Sat (note: date string parsed as UTC midnight, add workaround)
+  const [y,m,d]=bk.date.split('-').map(Number);
+  const dayOfWeek=new Date(y,m-1,d).getDay();
+  let slots=[];
+  if(dayOfWeek===6){
+    for(let h=9;h<14;h++) slots.push(`${String(h).padStart(2,'0')}:00`);
+  } else {
+    for(let h=8;h<16;h++) slots.push(`${String(h).padStart(2,'0')}:00`);
+  }
+
+  const bookings=getBookings();
+  const bookedSlots=bookings
+    .filter(b=>b.date===bk.date&&bk.specialist&&b.specialistId===bk.specialist.id)
+    .map(b=>b.time);
+
+  return `<div class="time-grid">
+    ${slots.map(t=>{
+      const isBooked=bookedSlots.includes(t);
+      const isSelected=bk.time===t;
+      return `<div class="time-slot ${isBooked?'booked':''} ${isSelected&&!isBooked?'selected':''}" 
+        ${isBooked?'':`onclick="selectTime('${t}')"`}>${t}${isBooked?'<br><span style="font-size:9px">zauzeto</span>':''}</div>`;
+    }).join('')}
+  </div>`;
+}
+
+function calPrev(){bk.calMonth--;if(bk.calMonth<0){bk.calMonth=11;bk.calYear--;}bk.date=null;bk.time=null;renderBookingMain();renderBookingSidebar();}
+function calNext(){bk.calMonth++;if(bk.calMonth>11){bk.calMonth=0;bk.calYear++;}bk.date=null;bk.time=null;renderBookingMain();renderBookingSidebar();}
+
+function selectSpecialist(id){bk.specialist=SPECIALISTS.find(s=>s.id===id);bk.service=null;bk.date=null;bk.time=null;renderBookingMain();renderBookingSidebar();}
+function selectService(id){bk.service=BOOKING_SERVICES.find(s=>s.id===id);bk.date=null;bk.time=null;renderBookingMain();renderBookingSidebar();}
+function selectDate(d){bk.date=d;bk.time=null;renderBookingMain();renderBookingSidebar();}
+function selectTime(t){bk.time=t;renderBookingMain();renderBookingSidebar();}
+
+function renderBookingSidebar(){
+  const el=document.getElementById('booking-sidebar');
+  const user=getCurrentUser();
+  const isReady=bk.specialist&&bk.service&&bk.date&&bk.time;
+
+  const fmt=(dateStr)=>{
+    if(!dateStr) return '—';
+    const [y,m,d]=dateStr.split('-').map(Number);
+    const dt=new Date(y,m-1,d);
+    return dt.toLocaleDateString('sr-RS',{weekday:'long',day:'numeric',month:'long'});
+  };
+
+  el.innerHTML=`
+    <div class="booking-summary">
+      <div class="summary-title">Pregled Rezervacije</div>
+      <div class="summary-sub">Korak po korak</div>
+      ${bk.specialist||bk.service||bk.date||bk.time?`
+        ${bk.specialist?`<div class="summary-row"><div><div class="summary-lbl">Specijalist</div><div class="summary-val">${bk.specialist.name}</div></div></div>`:''}
+        ${bk.service?`<div class="summary-row"><div><div class="summary-lbl">Tretman</div><div class="summary-val">${bk.service.name}</div></div><div style="text-align:right"><div style="font-size:10px;color:var(--muted);margin-bottom:4px">${bk.service.dur} min</div><div style="font-family:'Cormorant Garamond',serif;font-size:17px">${bk.service.price} RSD</div></div></div>`:''}
+        ${bk.date?`<div class="summary-row"><div><div class="summary-lbl">Datum</div><div class="summary-val" style="font-size:16px">${fmt(bk.date)}</div></div></div>`:''}
+        ${bk.time?`<div class="summary-row"><div><div class="summary-lbl">Termin</div><div class="summary-val">${bk.time}</div></div></div>`:''}
+      ` : `<div class="summary-empty">Odaberite specijalista,<br>tretman, datum i termin<br>s lijeve strane</div>`}
+
+      ${isReady?`
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
+          ${user&&!user.isAdmin?`
+            <div class="client-form">
+              <button class="btn btn-gold btn-full" onclick="confirmBooking()">Potvrdi Rezervaciju</button>
+              <p style="font-size:10.5px;color:var(--muted);text-align:center;margin-top:8px">Rezervacija za: ${user.name} ${user.surname}</p>
+            </div>`:`
+            <div class="alert" style="font-size:12px;margin-bottom:16px">Prijavite se da biste potvrdili rezervaciju.</div>
+            <button class="btn btn-outline btn-full" onclick="openModal('login')" style="font-size:9px">Prijavi Se / Registruj Se</button>`}
+        </div>`:''}
+    </div>`;
+}
+
+function confirmBooking(){
+  const user=getCurrentUser();
+  if(!user||user.isAdmin) return;
+  const booking={
+    id:'b'+Date.now(),userId:user.id,userEmail:user.email,userName:`${user.name} ${user.surname}`,
+    specialistId:bk.specialist.id,specialistName:bk.specialist.name,
+    serviceName:bk.service.name,serviceDur:bk.service.dur,
+    date:bk.date,time:bk.time,price:bk.service.price,
+    createdAt:new Date().toLocaleDateString('sr-RS')
+  };
+  const bookings=getBookings(); bookings.push(booking); saveBookings(bookings);
+  showBookingConfirmation(booking);
+}
+
+function showBookingConfirmation(b){
+  const [y,m,d]=b.date.split('-').map(Number);
+  const dt=new Date(y,m-1,d).toLocaleDateString('sr-RS',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('booking-main').innerHTML=`
+    <div style="padding:60px 0;display:flex;justify-content:center">
+      <div class="confirm-box">
+        <div class="confirm-icon">✦</div>
+        <div class="confirm-title">Rezervacija Potvrđena</div>
+        <div class="confirm-sub">Vaš termin je uspješno zakazan. Vidimo se u salonu!</div>
+        <div class="confirm-detail-row"><span class="confirm-detail-lbl">Specijalist</span><span class="confirm-detail-val">${b.specialistName}</span></div>
+        <div class="confirm-detail-row"><span class="confirm-detail-lbl">Tretman</span><span class="confirm-detail-val">${b.serviceName}</span></div>
+        <div class="confirm-detail-row"><span class="confirm-detail-lbl">Datum</span><span class="confirm-detail-val">${dt}</span></div>
+        <div class="confirm-detail-row"><span class="confirm-detail-lbl">Termin</span><span class="confirm-detail-val">${b.time}</span></div>
+        <div class="confirm-detail-row"><span class="confirm-detail-lbl">Cijena</span><span class="confirm-detail-val">${b.price} RSD</span></div>
+        <div style="margin-top:32px;display:flex;gap:12px">
+          <button class="btn btn-ghost btn-full" style="font-size:9px" onclick="renderBooking()">Nova Rezervacija</button>
+          <button class="btn btn-white btn-full" style="font-size:9px" onclick="showPage('profile')">Moj Profil</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('booking-sidebar').innerHTML=`<div style="padding-top:60px;text-align:center"><div style="font-size:28px;margin-bottom:14px">🎉</div><p style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:8px">Hvala!</p><p style="font-size:12px;color:var(--muted);line-height:1.7">Vidimo se<br>${b.time}h u salonu.</p></div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// REWARDS
+// ═══════════════════════════════════════════════════════════
+function getNextReward(pts){
+  const n=REWARDS.find(r=>r.pts>pts);
+  return n?`${n.title} (još ${n.pts-pts} bod.)`: 'Sve nagrade dostupne! 🎉';
+}
+
+function renderRewardsPage(){
+  const user=getCurrentUser();
+  const box=document.getElementById('rewards-user-box');
+  if(box){
+    if(user&&!user.isAdmin){
+      const avail=REWARDS.filter(r=>r.pts<=user.points).length;
+      box.innerHTML=`<div style="background:var(--charcoal);color:white;padding:40px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px">
+        <div>
+          <div style="font-size:8.5px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:10px">Vaši Bodovi</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;color:var(--gold);line-height:1">${user.points}</div>
+        </div>
+        <div style="text-align:right">
+          ${avail>0?`<div style="background:var(--gold);color:white;padding:6px 16px;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px">✓ ${avail} nagrada dostupno</div>`:''}
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:6px">Sljedeća nagrada:</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:white;max-width:300px;text-align:right">${getNextReward(user.points)}</div>
+        </div>
+      </div>`;
+    } else {
+      box.innerHTML=`<div class="alert">Prijavite se da biste pratili vaše bodove. <button class="underline-link" onclick="openModal('login')" style="margin-left:8px">Prijavi se →</button></div>`;
+    }
+  }
+  const grid=document.getElementById('rewards-page-grid');
+  if(grid){
+    grid.innerHTML=REWARDS.map(r=>{
+      const avail=user&&!user.isAdmin&&user.points>=r.pts;
+      return `<div class="rp-card ${avail?'':'locked'}">
+        ${avail?'<div class="rp-avail">✓ Dostupno</div>':''}
+        <div class="rp-pts">${r.pts}</div>
+        <div class="rp-pts-lbl">bodova</div>
+        <div class="rp-title">${r.title}</div>
+        <span class="rp-tag">${r.tag}</span>
+      </div>`;
+    }).join('');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// PROFILE
+// ═══════════════════════════════════════════════════════════
+function renderProfile(){
+  const user=getCurrentUser();
+  if(!user||user.isAdmin) return;
+  const initials=(user.name[0]+user.surname[0]).toUpperCase();
+  const myBookings=getBookings().filter(b=>b.userId===user.id).reverse();
+
+  document.getElementById('profile-sidebar').innerHTML=`
+    <div class="profile-avatar">${initials}</div>
+    <div class="profile-name">${user.name} ${user.surname}</div>
+    <div class="profile-email-txt">${user.email}</div>
+    <div class="pts-box">
+      <div class="pts-big">${user.points}</div>
+      <div class="pts-lbl">Lumina bodova</div>
+    </div>
+    <div style="font-size:12px;color:rgba(255,255,255,0.45);line-height:1.7;margin-bottom:32px">Sljedeća nagrada:<br><span style="color:var(--gold)">${getNextReward(user.points)}</span></div>
+    <button class="btn btn-ghost" style="width:100%;font-size:9px;margin-bottom:12px" onclick="showPage('rewards')">Pogledaj Nagrade</button>
+    <button class="btn btn-ghost" style="width:100%;font-size:9px;margin-bottom:12px" onclick="showPage('booking')">Zakaži Termin</button>
+    <button class="btn" style="width:100%;font-size:9px;background:transparent;color:rgba(255,255,255,0.35);border:1px solid rgba(255,255,255,0.1)" onclick="doLogout()">Odjavi Se</button>
+  `;
+
+  const avail=REWARDS.filter(r=>r.pts<=user.points);
+  document.getElementById('profile-content').innerHTML=`
+    <div class="p-sec-title">Moj Profil</div>
+    <div class="p-sec-sub">Lični podaci i informacije o nalogu</div>
+    <div class="info-grid">
+      <div class="info-item"><div class="info-lbl">Ime</div><div class="info-val">${user.name}</div></div>
+      <div class="info-item"><div class="info-lbl">Prezime</div><div class="info-val">${user.surname}</div></div>
+      <div class="info-item"><div class="info-lbl">Email adresa</div><div class="info-val" style="font-size:15px">${user.email}</div></div>
+      <div class="info-item"><div class="info-lbl">Datum registracije</div><div class="info-val">${user.createdAt}</div></div>
+    </div>
+
+    <div style="border-top:1px solid var(--border);padding-top:44px;margin-bottom:44px">
+      <div class="p-sec-title">Moje Rezervacije</div>
+      <div class="p-sec-sub">${myBookings.length} zakazanih termina</div>
+      ${myBookings.length===0
+        ?`<div class="alert" style="font-size:12px">Još nema zakazanih termina. <button class="underline-link" onclick="showPage('booking')" style="margin-left:8px">Zakaži →</button></div>`
+        :myBookings.map(b=>{
+          const [y,m,d]=b.date.split('-').map(Number);
+          const dt=new Date(y,m-1,d).toLocaleDateString('sr-RS',{day:'numeric',month:'long',year:'numeric'});
+          return `<div class="booking-item">
+            <div>
+              <div class="booking-item-name">${b.serviceName}</div>
+              <div class="booking-item-detail">${b.specialistName} &nbsp;·&nbsp; ${dt} u ${b.time} &nbsp;·&nbsp; ${b.serviceDur} min</div>
+            </div>
+            <div class="booking-status">Zakazano</div>
+          </div>`;
+        }).join('')}
+    </div>
+
+    <div style="border-top:1px solid var(--border);padding-top:44px">
+      <div class="p-sec-title">Moje Nagrade</div>
+      <div class="p-sec-sub">${avail.length} od ${REWARDS.length} nagrada dostupno</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+        ${REWARDS.slice(0,6).map(r=>{const ok=user.points>=r.pts;return `<div style="border:1px solid ${ok?'var(--gold)':'var(--border)'};padding:22px;opacity:${ok?1:0.5}">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold)">${r.pts}</div>
+          <div style="font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">bodova</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.3">${r.title}</div>
+          ${ok?'<div style="font-size:8px;color:var(--gold);margin-top:8px;letter-spacing:0.12em;text-transform:uppercase">✓ Dostupno</div>':''}
+        </div>`;}).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════════════════════════════
+let adminCurrentTab='users';
+function adminTab(tab,btn){
+  adminCurrentTab=tab;
+  document.querySelectorAll('.admin-tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAdminContent();
+}
+
+function renderAdmin(){
+  const users=getUsers(),bookings=getBookings();
+  const totalPts=users.reduce((s,u)=>s+u.points,0);
+  document.getElementById('admin-content').innerHTML=`
+    <div class="admin-stats">
+      <div class="admin-stat"><div class="admin-stat-num">${users.length}</div><div class="admin-stat-lbl">Korisnika</div></div>
+      <div class="admin-stat"><div class="admin-stat-num">${bookings.length}</div><div class="admin-stat-lbl">Rezervacija</div></div>
+      <div class="admin-stat"><div class="admin-stat-num">${totalPts}</div><div class="admin-stat-lbl">Ukupno Bodova</div></div>
+      <div class="admin-stat"><div class="admin-stat-num">${users.length?Math.round(totalPts/users.length):0}</div><div class="admin-stat-lbl">Prosjek / Korisnik</div></div>
+    </div>
+    <div id="admin-tab-content"></div>`;
+  renderAdminContent();
+}
+
+function renderAdminContent(){
+  const el=document.getElementById('admin-tab-content');
+  if(!el) return;
+  const users=getUsers(), bookings=getBookings();
+  if(adminCurrentTab==='users'){
+    el.innerHTML=`
+      <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:20px">Svi Korisnici (${users.length})</div>
+      <table class="admin-table">
+        <thead><tr><th>Ime i Prezime</th><th>Email</th><th>Lozinka</th><th>Datum</th><th>Bodovi</th></tr></thead>
+        <tbody>${users.length===0
+          ?'<tr><td colspan="5" style="color:rgba(255,255,255,0.25);padding:32px 0">Nema registrovanih korisnika.</td></tr>'
+          :users.map(u=>`<tr>
+            <td>${u.name} ${u.surname}</td>
+            <td style="color:rgba(255,255,255,0.65)">${u.email}</td>
+            <td style="font-family:monospace;font-size:12px;color:rgba(255,255,255,0.4)">${u.password}</td>
+            <td style="color:rgba(255,255,255,0.4)">${u.createdAt}</td>
+            <td class="pts-cell">${u.points}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+  } else if(adminCurrentTab==='bookings'){
+    el.innerHTML=`
+      <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:20px">Sve Rezervacije (${bookings.length})</div>
+      <table class="admin-table">
+        <thead><tr><th>Klijent</th><th>Email</th><th>Specijalist</th><th>Tretman</th><th>Datum</th><th>Termin</th></tr></thead>
+        <tbody>${bookings.length===0
+          ?'<tr><td colspan="6" style="color:rgba(255,255,255,0.25);padding:32px 0">Nema rezervacija.</td></tr>'
+          :[...bookings].reverse().map(b=>{
+            const [y,m,d]=b.date.split('-').map(Number);
+            const dt=new Date(y,m-1,d).toLocaleDateString('sr-RS');
+            return `<tr>
+              <td>${b.userName}</td>
+              <td style="color:rgba(255,255,255,0.65)">${b.userEmail}</td>
+              <td>${b.specialistName}</td>
+              <td style="font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold)">${b.serviceName}</td>
+              <td>${dt}</td>
+              <td style="font-weight:400;color:var(--sand)">${b.time}</td>
+            </tr>`;}).join('')}
+        </tbody>
+      </table>`;
+  } else {
+    el.innerHTML=`
+      <div class="pts-form">
+        <div class="pts-form-title">Dodaj Bodove Korisniku</div>
+        <div class="pts-form-grid">
+          <div><label class="admin-lbl">Email korisnika</label><input type="email" class="admin-input" id="admin-email-inp" placeholder="korisnik@email.com"></div>
+          <div><label class="admin-lbl">Broj bodova</label><input type="number" class="admin-input" id="admin-pts-inp" placeholder="npr. 50" min="1"></div>
+        </div>
+        <button class="btn btn-gold" onclick="adminAddPts()">+ Dodaj Bodove</button>
+      </div>`;
+  }
+}
+
+function adminAddPts(){
+  const email=document.getElementById('admin-email-inp').value.trim();
+  const pts=parseInt(document.getElementById('admin-pts-inp').value);
+  if(!email||isNaN(pts)||pts<=0){showToast('Unesite validan email i broj bodova.','error');return;}
+  const users=getUsers();
+  const idx=users.findIndex(u=>u.email===email);
+  if(idx===-1){showToast('Korisnik sa ovim emailom ne postoji.','error');return;}
+  users[idx].points+=pts; saveUsers(users);
+  document.getElementById('admin-email-inp').value='';
+  document.getElementById('admin-pts-inp').value='';
+  renderAdmin();
+  showToast(`✓ Dodato ${pts} bodova → ${users[idx].name} ${users[idx].surname}`,'success');
+}
+
+// ═══════════════════════════════════════════════════════════
+// SCROLL ANIMATIONS
+// ═══════════════════════════════════════════════════════════
+function initScrollObserver(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in-view');
+        if(e.target.classList.contains('section-label')) e.target.classList.add('vis');
+      }
+    });
+  },{threshold:0.2});
+
+  document.querySelectorAll('.animated-title,.section-label').forEach(el=>io.observe(el));
+}
+
+// ═══════════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════════
+let toastTimer;
+function showToast(msg,type='success'){
+  clearTimeout(toastTimer);
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast '+type+' show';
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ═══════════════════════════════════════════════════════════
+// SEED SAMPLE BOOKINGS (so calendar shows some taken slots)
+// ═══════════════════════════════════════════════════════════
+function seedSampleBookings(){
+  if(localStorage.getItem('lumina_seeded')) return;
+  const today=new Date();
+  const sample=[];
+  const dates=[];
+  for(let i=1;i<=14;i++){
+    const d=new Date(today); d.setDate(today.getDate()+i);
+    if(d.getDay()!==0) dates.push(d);
+  }
+  dates.slice(0,6).forEach(d=>{
+    const dateStr=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const spec=SPECIALISTS[Math.floor(Math.random()*SPECIALISTS.length)];
+    const slots=['09:00','10:00','11:00'];
+    slots.slice(0,1+Math.floor(Math.random()*2)).forEach(t=>{
+      sample.push({id:'seed'+Math.random(),userId:'demo',userEmail:'demo@demo.com',userName:'Demo Klijent',
+        specialistId:spec.id,specialistName:spec.name,serviceName:'Klasični Tretman Lica',
+        serviceDur:60,date:dateStr,time:t,price:'3.000',createdAt:d.toLocaleDateString('sr-RS')});
+    });
+  });
+  saveBookings([...getBookings(),...sample]);
+  localStorage.setItem('lumina_seeded','1');
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  updateNav();
+  renderHome();
+  seedSampleBookings();
+  setTimeout(initScrollObserver, 300);
+  ['l-email','l-pass'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();}));
+  ['r-name','r-surname','r-email','r-pass'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')doRegister();}));
+});
+</script>
+</body>
+</html>
